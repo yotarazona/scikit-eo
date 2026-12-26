@@ -29,6 +29,10 @@ def tassCap(image, sat = "Landsat8OLI", nodata = -99999, scale = None):
         contained in transformed Thematic Mapper data. Pages 1465-1470 Ref. ESA SP-254. 
         European Space Agency, Paris, France. http://www.ciesin.org/docs/005-419/005-419.html.
 
+        Huang, C., Wylie, B., Yang, L., Homer, C., Zylstra, G., 2002. Derivation of a tasselled
+        cap transformation based on Landsat 7 at-satellite reflectance. International Journal
+        of Remote Sensing, 23(8), 1741-1748.
+
         Baig, M.H.A., Shuai, T., Tong, Q., 2014. Derivation of a tasseled cap transformation 
         based on Landsat 8 at-satellite reflectance. Remote Sensing Letters, 5(5), 423-431. 
     
@@ -69,7 +73,7 @@ def tassCap(image, sat = "Landsat8OLI", nodata = -99999, scale = None):
     elif sat == 'Landsat7ETM':
         coefc = np.array([[0.3561, 0.3972, 0.3904, 0.6966, 0.2286, 0.1596],
                          [-0.3344, -0.3544, -0.4556, 0.6966, -0.0242, -0.2630],
-                         [0.2626, 0.2141, 0.0926, 0.0656, -0.7629, 0.5388]])
+                         [0.2626, 0.2141, 0.0926, 0.0656, -0.7629, -0.5388]])
     
     elif sat == 'Landsat8OLI':
         coefc = np.array([[0.3029, 0.2786, 0.4733, 0.5599, 0.5080, 0.1872],

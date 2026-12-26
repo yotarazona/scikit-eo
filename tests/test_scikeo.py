@@ -68,6 +68,17 @@ def test_tassCap():
     arr_tct = tassCap(image = img, sat = 'Landsat8OLI')
     assert arr_tct.shape[2] == 3
 
+def test_tassCap_axes_are_orthogonal():
+    # each band is 1 in one pixel and 0 elsewhere, so the result is the coefficient matrix
+    for sat in ['Landsat4TM', 'Landsat7ETM', 'Landsat8OLI']:
+        bands = np.eye(6, dtype = 'float64').reshape(6, 1, 6)
+        with MemoryFile() as memfile:
+            with memfile.open(driver = 'GTiff', height = 1, width = 6, count = 6, dtype = 'float64') as dst:
+                dst.write(bands)
+            with memfile.open() as img:
+                coef = tassCap(image = img, sat = sat)[0].T
+        assert np.allclose(coef @ coef.T, np.eye(3), atol = 0.002)
+
 def test_fusionrs():
     """Fusion optical and radar satelite images is tested."""
     # image to be processed
